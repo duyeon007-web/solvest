@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>시연 화면</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body class="demo">
+
+<div class="demo-layout">
+  <!-- 왼쪽 설명 (PC에서만 보여요) -->
+  <aside class="side">
+    <a href="index.html" class="logo full" data-logo="full"></a>
+    <span class="side-badge">● 시연용 화면</span>
+    <h1 id="side-title"></h1>
+    <p id="side-desc"></p>
+    <ul class="side-points" id="side-points"></ul>
+    <div class="side-nav" id="side-nav"></div>
+    <div class="side-foot">
+      <a href="index.html">← 서비스 소개로</a>
+      <button id="reset">시연 처음부터</button>
+    </div>
+  </aside>
+
+  <!-- 휴대폰 화면 -->
+  <div class="device">
+    <div class="app" id="app">
+      <div class="demo-strip">시연용 화면 · 실제 투자가 이루어지지 않아요</div>
+      <div class="screen" id="screen"></div>
+      <div id="cta"></div>
+      <nav class="tabs" id="tabs"></nav>
+      <div class="sheet-bg" id="sheet-bg"></div>
+      <div class="sheet" id="sheet"></div>
+      <div class="toast" id="toast"></div>
+    </div>
+  </div>
+</div>
+
+<script src="content.js"></script>
+<script src="common.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>
