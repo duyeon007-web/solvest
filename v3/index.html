@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOLVEST</title>
+  <meta name="description" content="전남 태양광 발전소 조각투자 플랫폼 (창업경진대회 출품용 시연 사이트)">
+  <meta name="theme-color" content="#003b6c">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<div class="demo-strip" role="note">시연용 사이트 · 실제 투자 모집이 아니에요</div>
+
+<nav class="nav" id="nav" aria-label="주 메뉴">
+  <div class="wrap">
+    <a href="#top" class="logo" data-logo aria-label="맨 위로"></a>
+    <div class="nav-links">
+      <a href="#how">작동 방식</a>
+      <a href="#plant">발전소</a>
+      <a href="#money">수익 구조</a>
+      <a href="#roadmap">로드맵</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </div>
+    <a href="../demo.html" class="btn btn-sun btn-sm">시연 화면</a>
+  </div>
+</nav>
+
+<main id="main">
+  <!-- 첫 화면: 조각 배치표 -->
+  <header class="hero" id="top">
+    <div class="wrap hero-grid">
+
+      <figure class="board" id="board">
+        <figcaption class="board-head">
+          <b id="board-name"></b>
+          <ul class="legend" aria-label="범례">
+            <li><i class="dot sold"></i>분양 완료</li>
+            <li><i class="dot"></i>분양 중</li>
+            <li><i class="dot mine"></i>내 자리</li>
+          </ul>
+        </figcaption>
+        <div class="blocks" id="blocks" role="img"></div>
+        <p class="board-foot" id="board-foot"></p>
+        <div class="tip" id="tip" role="status" aria-live="polite"></div>
+      </figure>
+
+      <div class="hero-head">
+        <h1 id="hero-title"></h1>
+        <p class="hero-desc" id="hero-desc"></p>
+        <dl class="unit" id="unit"></dl>
+      </div>
+
+      <div class="hero-act">
+        <p class="count"><strong id="tally-pct"></strong><span id="tally-line"></span></p>
+
+
+        <form class="calc" id="calc" autocomplete="off">
+          <label for="amount">얼마로 시작해 볼까요?</label>
+          <div class="calc-row">
+            <div class="calc-input">
+              <input id="amount" type="text" inputmode="numeric" value="1,000,000" aria-describedby="calc-out">
+              <span>원</span>
+            </div>
+            <button type="submit" class="btn btn-navy">내 자리 찍기</button>
+          </div>
+          <output id="calc-out" class="calc-out"></output>
+        </form>
+
+        <a href="../demo.html" class="btn btn-sun btn-wide">시연 화면에서 구매해 보기</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 왜 조각으로 -->
+  <section id="problem">
+    <div class="wrap">
+      <h2 class="h2">햇살은 충분한데,<br>발전소를 지을 돈이 부족해요</h2>
+      <table class="sheet pairs" id="pairs"></table>
+    </div>
+  </section>
+
+  <!-- 작동 방식 -->
+  <section class="wall" id="how">
+    <div class="wrap">
+      <h2 class="h2">조각을 사면, 햇살이 배당이 돼요</h2>
+      <ol class="flow" id="steps"></ol>
+    </div>
+  </section>
+
+  <!-- 공급 개요 -->
+  <section id="plant">
+    <div class="wrap plant">
+      <div>
+        <h2 class="h2" id="plant-title"></h2>
+        <p class="lead" id="plant-loc"></p>
+        <table class="sheet spec" id="plant-spec"></table>
+      </div>
+      <div>
+        <h3 class="h3">여기를 고른 이유</h3>
+        <ol class="reasons" id="plant-adv"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 수익 구조 -->
+  <section class="wall" id="money">
+    <div class="wrap">
+      <h2 class="h2">전기를 팔고, 인증서를 팔고,<br>그 수익을 나눠요</h2>
+      <p class="lead">첫 발전소가 1년 동안 벌 것으로 예상하는 금액이에요. 사업계획 가정치예요.</p>
+      <figure class="split" id="split"></figure>
+      <div class="money-cols">
+        <table class="sheet ledger" id="ledger"></table>
+        <div>
+          <h3 class="h3">돈이 들어오는 곳</h3>
+          <dl class="sources" id="revenue"></dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 왜 지금 -->
+  <section id="why">
+    <div class="wrap why">
+      <div>
+        <h2 class="h2">제도와 시장이<br>함께 열리고 있어요</h2>
+        <dl class="sources" id="why-now"></dl>
+      </div>
+      <figure class="rps">
+        <figcaption>
+          <b>신재생에너지 의무공급(RPS) 비율, 연도별</b>
+          <span>발전사가 신재생으로 채워야 하는 비율이 오를수록 REC를 살 곳이 늘어나요.</span>
+        </figcaption>
+        <div class="bars" id="rps"></div>
+        <div class="tip tip-chart" id="rps-tip" role="status"></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 비교 -->
+  <section class="wall" id="compare">
+    <div class="wrap">
+      <h2 class="h2">더 작게 시작하고, 더 크게 짓습니다</h2>
+      <div class="table-scroll"><table class="sheet compare" id="compare-table"></table></div>
+    </div>
+  </section>
+
+  <!-- 로드맵 -->
+  <section id="roadmap">
+    <div class="wrap">
+      <h2 class="h2">여수에서 시작해 전남 전체로</h2>
+      <ol class="phases" id="road"></ol>
+    </div>
+  </section>
+
+  <!-- 팀 -->
+  <section class="wall" id="team">
+    <div class="wrap team">
+      <div>
+        <h2 class="h2">경영·기술·마케팅이<br>모인 팀</h2>
+        <table class="sheet roles" id="team-list"></table>
+      </div>
+      <div>
+        <h3 class="h3">함께할 기관 (추진 예정)</h3>
+        <table class="sheet partners" id="partners"></table>
+        <p class="note" id="partner-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap faq-wrap">
+      <h2 class="h2">자주 묻는 질문</h2>
+      <div class="faq" id="faq-list"></div>
+    </div>
+  </section>
+
+  <!-- 마지막 -->
+  <section class="closing">
+    <div class="wrap closing-grid">
+      <div>
+        <h2>앱에서는 어떻게 보일까요?</h2>
+        <p>투자 상품, 발전소 상세, 내 투자 화면을 직접 눌러 볼 수 있어요.</p>
+        <p class="closing-left" id="closing-left"></p>
+      </div>
+      <a href="../demo.html" class="btn btn-sun">시연 화면 열기</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="logo full" data-logo="full"></div>
+    <p id="footer-note"></p>
+    <p>본 사이트는 실제 투자 모집이나 증권 판매를 하지 않으며, 표시된 수치는 사업계획상 가정치예요. 투자 상품은 원금 손실 가능성이 있어요.</p>
+  </div>
+</footer>
+
+<script src="../content.js"></script>
+<script src="../common.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
