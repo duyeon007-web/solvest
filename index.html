@@ -4,216 +4,199 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SOLVEST</title>
-  <meta name="description" content="전남 태양광 발전소 조각투자 플랫폼 (창업경진대회 출품용 시연 사이트)">
+  <meta name="description" content="SOLVEST: 전남 태양광 발전소 조각투자 기업 (창업경진대회 출품용 사이트)">
+  <meta name="theme-color" content="#003b6c">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="corp.css">
 </head>
 <body>
 
-<nav class="nav" id="nav">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<nav class="nav" id="nav" aria-label="주 메뉴">
   <div class="wrap">
-    <a href="#top" class="logo" data-logo></a>
+    <a href="#top" class="logo" data-logo aria-label="맨 위로"></a>
     <div class="nav-links">
-      <a href="#how">서비스</a>
-      <a href="#plant">발전소</a>
-      <a href="#compare">비교</a>
-      <a href="#roadmap">로드맵</a>
+      <a href="#about">회사 소개</a>
+      <a href="#business">사업 영역</a>
+      <a href="#project">첫 프로젝트</a>
+      <a href="#model">사업 구조</a>
+      <a href="#growth">성장 계획</a>
       <a href="#team">팀</a>
-      <a href="#faq">FAQ</a>
     </div>
-    <a href="demo.html" class="btn btn-primary btn-sm">시연 화면 보기</a>
+    <a href="app/" class="nav-app">투자 서비스<svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
   </div>
 </nav>
 
-<main id="top">
+<main id="main">
   <!-- 첫 화면 -->
-  <header class="hero">
+  <header class="hero" id="top">
     <div class="wrap">
-      <div>
-        <span class="eyebrow" id="hero-eyebrow"></span>
-        <h1 id="hero-title"></h1>
-        <p id="hero-desc"></p>
-        <div class="cta">
-          <a href="demo.html" class="btn btn-primary">시연 화면 보기</a>
-          <a href="#how" class="btn btn-ghost">어떻게 작동하나요</a>
-        </div>
-        <div class="stats" id="hero-stats"></div>
-      </div>
-      <div class="hero-visual">
-        <div class="phone">
-          <div class="phone-screen" id="hero-phone"></div>
-        </div>
-      </div>
+      <h1 id="hero-title"></h1>
+      <p class="hero-desc" id="hero-desc"></p>
     </div>
+    <figure class="field wrap">
+      <svg id="field-svg" role="img" aria-label="첫 발전소 패널 배치 계획. 패널 1,000장."></svg>
+      <figcaption class="field-cap">
+        <span id="field-name"></span>
+        <span class="field-tip" id="field-tip" aria-live="polite"></span>
+      </figcaption>
+    </figure>
   </header>
 
-  <!-- 문제와 해법 -->
+  <!-- 회사 소개 -->
+  <section id="about">
+    <div class="wrap sec">
+      <h2 class="sec-name">회사 소개</h2>
+      <div>
+        <p class="statement" id="statement"></p>
+        <dl class="mv" id="mv"></dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 문제 -->
   <section class="soft" id="problem">
-    <div class="wrap">
-      <div class="sec-head center reveal">
-        <span class="eyebrow">왜 필요한가요</span>
-        <h2 class="h2">햇살은 충분한데,<br>발전소를 지을 돈이 부족해요</h2>
-      </div>
-      <p class="ps-label red reveal">문제</p>
-      <div class="grid-3" id="problems"></div>
-      <div class="ps-arrow">↓</div>
-      <p class="ps-label green reveal" data-solution-label></p>
-      <div class="grid-3" id="solutions"></div>
-    </div>
-  </section>
-
-  <!-- 작동 방식 -->
-  <section id="how">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">어떻게 작동하나요</span>
-        <h2 class="h2">조각을 사면, 햇살이 배당이 돼요</h2>
-      </div>
-      <div class="grid-4 steps" id="steps"></div>
-    </div>
-  </section>
-
-  <!-- 왜 지금 -->
-  <section class="soft" id="why">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">왜 지금인가요</span>
-        <h2 class="h2">제도와 시장이 함께 열리고 있어요</h2>
-      </div>
-      <div class="grid-3" id="why-now"></div>
-      <div class="card reveal" style="margin-top:20px">
-        <h3>신재생에너지 의무공급(RPS) 비율</h3>
-        <p>발전사가 신재생으로 채워야 하는 비율이 계속 올라가, REC를 살 곳이 늘어나요.</p>
-        <div class="bars" id="rps"></div>
+    <div class="wrap sec">
+      <h2 class="sec-name">우리가 푸는 문제</h2>
+      <div>
+        <p class="h2">햇살은 충분한데,<br>발전소를 지을 돈이 부족합니다</p>
+        <div class="pairs">
+          <div class="pairs-head"><span>지금은</span><span id="sol-name"></span></div>
+          <div id="pairs"></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 발전소 -->
-  <section id="plant">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">첫 번째 발전소</span>
-        <h2 class="h2" id="plant-title"></h2>
+  <!-- 사업 영역 -->
+  <section id="business">
+    <div class="wrap sec">
+      <h2 class="sec-name">사업 영역</h2>
+      <div>
+        <p class="h2">플랫폼, 발전소, 에너지 서비스를<br>한 회사가 함께 합니다</p>
+        <ol class="biz" id="biz"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 첫 프로젝트 -->
+  <section class="soft" id="project">
+    <div class="wrap sec">
+      <h2 class="sec-name">첫 프로젝트</h2>
+      <div>
+        <p class="h2" id="plant-title"></p>
         <p class="lead" id="plant-loc"></p>
-      </div>
-      <div class="plant">
-        <div class="plant-visual reveal">
-          <div class="plant-badge" id="plant-badge"></div>
-          <svg viewBox="0 0 400 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <circle cx="320" cy="70" r="34" fill="#f7b500" opacity=".9"/>
-            <circle cx="320" cy="70" r="54" fill="#f7b500" opacity=".15"/>
-            <path d="M0 250 Q100 215 200 238 T400 228 V360 H0Z" fill="#cdebd5"/>
-            <path d="M0 285 Q120 258 240 278 T400 268 V360 H0Z" fill="#b5e0c1"/>
-            <g fill="#1e4e9c">
-              <g transform="translate(40 225) skewX(-18)"><rect width="70" height="34" rx="3"/></g>
-              <g transform="translate(130 232) skewX(-18)"><rect width="70" height="34" rx="3"/></g>
-              <g transform="translate(220 228) skewX(-18)"><rect width="70" height="34" rx="3"/></g>
-              <g transform="translate(70 270) skewX(-18)"><rect width="80" height="38" rx="3"/></g>
-              <g transform="translate(170 276) skewX(-18)"><rect width="80" height="38" rx="3"/></g>
-              <g transform="translate(270 272) skewX(-18)"><rect width="80" height="38" rx="3"/></g>
-            </g>
-            <g stroke="#3d5a80" stroke-width="1.2" opacity=".8">
-              <path d="M58 225 v34 M75 225 v34 M93 225 v34 M148 232 v34 M165 232 v34 M183 232 v34 M238 228 v34 M255 228 v34 M273 228 v34"/>
-              <path d="M90 270 v38 M110 270 v38 M130 270 v38 M190 276 v38 M210 276 v38 M230 276 v38 M290 272 v38 M310 272 v38 M330 272 v38"/>
-            </g>
-          </svg>
-        </div>
-        <div class="card reveal">
-          <h3>입지가 곧 경쟁력이에요</h3>
-          <div id="plant-adv"></div>
-          <div class="spec" id="plant-spec"></div>
+        <div class="plant">
+          <dl class="spec" id="plant-spec"></dl>
+          <div>
+            <h3 class="h3">이곳을 고른 이유</h3>
+            <ul class="lines" id="plant-adv"></ul>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 수익 구조 -->
-  <section class="soft" id="money">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">수익 구조</span>
-        <h2 class="h2">전기를 팔고, 인증서를 팔고,<br>그 수익을 나눠요</h2>
-      </div>
-      <div class="money">
-        <div class="card reveal">
-          <h3>첫 발전소 연간 예상 수익</h3>
-          <p class="note" style="margin:0 0 8px">사업계획 가정치 기준</p>
-          <div id="flow"></div>
+  <!-- 사업 구조 -->
+  <section id="model">
+    <div class="wrap sec">
+      <h2 class="sec-name">사업 구조</h2>
+      <div>
+        <p class="h2">전기와 인증서를 팔고,<br>그 수익을 투자자와 나눕니다</p>
+        <ol class="steps" id="steps"></ol>
+        <div class="money">
+          <div>
+            <h3 class="h3">첫 발전소 연간 예상 손익 <small>사업계획 가정치</small></h3>
+            <div class="ledger" id="ledger"></div>
+          </div>
+          <div>
+            <h3 class="h3">수익원</h3>
+            <ul class="lines" id="revenue"></ul>
+          </div>
         </div>
-        <div class="grid-3" style="grid-template-columns:1fr 1fr" id="revenue"></div>
       </div>
     </div>
   </section>
 
-  <!-- 비교 -->
-  <section id="compare">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">무엇이 다른가요</span>
-        <h2 class="h2">더 작게 시작하고, 더 크게 짓습니다</h2>
+  <!-- 시장과 제도 -->
+  <section class="soft" id="market">
+    <div class="wrap sec">
+      <h2 class="sec-name">시장과 제도</h2>
+      <div>
+        <p class="h2">제도와 시장이 함께 열리고 있습니다</p>
+        <div class="why">
+          <ul class="lines" id="why-now"></ul>
+          <figure class="rps">
+            <figcaption>
+              <b>신재생에너지 의무공급(RPS) 비율</b>
+              <span>발전사가 신재생으로 채워야 하는 비율이 오를수록 REC 수요가 커집니다.</span>
+            </figcaption>
+            <div class="bars" id="rps"></div>
+          </figure>
+        </div>
       </div>
-      <div class="table-scroll reveal"><table class="compare" id="compare-table"></table></div>
     </div>
   </section>
 
-  <!-- 로드맵 -->
-  <section class="soft" id="roadmap">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">로드맵</span>
-        <h2 class="h2">여수에서 시작해 전남 전체로</h2>
+  <!-- 성장 계획 -->
+  <section id="growth">
+    <div class="wrap sec">
+      <h2 class="sec-name">성장 계획</h2>
+      <div>
+        <p class="h2">여수에서 시작해 전남 전체로</p>
+        <ol class="road" id="road"></ol>
       </div>
-      <div class="road" id="road"></div>
     </div>
   </section>
 
   <!-- 팀 -->
-  <section id="team">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">팀</span>
-        <h2 class="h2">경영·기술·마케팅이 모인 팀</h2>
+  <section class="soft" id="team">
+    <div class="wrap sec">
+      <h2 class="sec-name">팀과 협력</h2>
+      <div class="team">
+        <div>
+          <h3 class="h3">팀 구성</h3>
+          <ul class="roles" id="team-list"></ul>
+        </div>
+        <div>
+          <h3 class="h3">협력 추진 기관</h3>
+          <ul class="partners" id="partners"></ul>
+          <p class="note" id="partner-note"></p>
+        </div>
       </div>
-      <div class="grid-4" id="team-list"></div>
-      <h3 class="reveal" style="margin-top:56px;color:var(--navy)">함께할 기관</h3>
-      <div class="partners" id="partners"></div>
-      <p class="note" id="partner-note"></p>
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="soft" id="faq">
-    <div class="wrap">
-      <div class="sec-head center reveal">
-        <span class="eyebrow">자주 묻는 질문</span>
-        <h2 class="h2">궁금한 점을 모았어요</h2>
+  <!-- 서비스 안내 -->
+  <section class="closing">
+    <div class="wrap closing-grid">
+      <div>
+        <h2>SOLVEST 투자 서비스</h2>
+        <p>발전소 조각 현황, 투자 계산, 앱 화면 시연을 따로 마련했습니다. 시연용이며 실제 투자는 이루어지지 않습니다.</p>
       </div>
-      <div class="faq" id="faq-list"></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="cta-band reveal">
-        <h2>앱에서는 어떻게 보일까요?</h2>
-        <p>투자 상품 화면과 내 투자 화면을 직접 눌러 보세요.</p>
-        <a href="demo.html" class="btn btn-green">시연 화면 보기</a>
-      </div>
+      <a href="app/" class="btn-closing">서비스 둘러보기<svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">
+  <div class="wrap foot">
     <div class="logo full" data-logo="full"></div>
-    <p id="footer-note"></p>
-    <p>본 사이트는 실제 투자 모집이나 증권 판매를 하지 않으며, 표시된 수치는 사업계획상 가정치예요.</p>
+    <div>
+      <p id="footer-note"></p>
+      <p>본 사이트는 실제 투자 모집이나 증권 판매를 하지 않으며, 표시된 수치는 사업계획상 가정치입니다.</p>
+    </div>
   </div>
 </footer>
 
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
 <script src="content.js"></script>
 <script src="common.js"></script>
-<script src="site.js"></script>
+<script src="corp.js"></script>
 </body>
 </html>

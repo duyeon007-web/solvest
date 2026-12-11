@@ -41,9 +41,10 @@
   };
 
   function setLogo() {
+    const base = document.body.dataset.base || "";   // app 폴더 안 페이지는 "../"
     document.querySelectorAll("[data-logo]").forEach((el) => {
       const file = el.dataset.logo === "full" ? S.logoFull : S.logoMark;
-      el.innerHTML = `<img src="${file}" alt="${S.name} ${S.slogan}">`;
+      el.innerHTML = `<img src="${base}${file}" alt="${S.name} ${S.slogan}">`;
     });
   }
 

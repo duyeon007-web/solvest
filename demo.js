@@ -288,7 +288,7 @@
     $("tabs").innerHTML = [
       ["my", "내 투자", ICONS.home, "#my"],
       ["products", "투자 상품", ICONS.grid, "#products"],
-      ["about", "서비스 소개", ICONS.info, "index.html"],
+      ["about", "투자 홈", ICONS.info, "./"],
     ].map(([k, l, ic, href]) => `<a href="${href}" class="${r.tab === k ? "on" : ""}">${ic}${l}</a>`).join("");
 
     $("side-title").textContent = r.title;
