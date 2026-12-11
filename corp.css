@@ -15,6 +15,7 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+html, body { overflow-x: clip; }
 body {
   font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   color: var(--ink); background: #fff;
@@ -61,7 +62,7 @@ html.lenis, html.lenis body { height: auto; }
 .hero h1 .line > span { display: block; }
 .hero-desc { font-size: clamp(17px, 1.6vw, 20px); color: var(--sub); margin-top: 32px; max-width: 32em; line-height: 1.7; }
 .field { margin-top: 88px; padding-bottom: 0; }
-#field-svg { display: block; width: 100%; height: auto; }
+#field-svg { display: block; width: 100%; height: auto; overflow: hidden; }
 #field-svg rect[data-i] { fill: #e8edf2; }
 #field-svg .band { pointer-events: none; }
 #field-svg rect.on { fill: var(--blue); }
@@ -93,7 +94,7 @@ section.soft { background: var(--soft); }
 .note { font-size: 13px; color: var(--muted); margin-top: 14px; }
 @media (max-width: 900px) {
   section { padding: 96px 0; }
-  .sec { grid-template-columns: 1fr; gap: 28px; }
+  .sec { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .sec-name { display: none; }
 }
 
@@ -190,7 +191,13 @@ section.soft { background: var(--soft); }
 .bar span { position: absolute; bottom: -28px; font-size: 13px; color: var(--muted); }
 .bar.now span { color: var(--navy); font-weight: 650; }
 .rps { padding-bottom: 32px; }
-@media (max-width: 900px) { .why { grid-template-columns: 1fr; gap: 56px; } }
+@media (max-width: 900px) { .why { grid-template-columns: minmax(0, 1fr); gap: 56px; } }
+.bar { min-width: 0; }
+@media (max-width: 600px) {
+  .bars { gap: 5px; height: 200px; }
+  .bar b { font-size: 10.5px; letter-spacing: -0.03em; }
+  .bar span { font-size: 10.5px; letter-spacing: -0.03em; }
+}
 
 /* ---------- 성장 계획 ---------- */
 .road { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 56px; }
@@ -243,4 +250,16 @@ footer { padding: 56px 0 72px; color: var(--muted); font-size: 13px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   #field-svg rect, .bar i, .lrow i { transition: none; }
+}
+
+/* 휴대폰: 구역 사이 여백을 줄여요 */
+@media (max-width: 600px) {
+  section { padding: 72px 0; }
+  .closing { padding: 80px 0; }
+  .hero { padding-top: 56px; }
+  .hero-desc { margin-top: 22px; }
+  .field { margin-top: 44px; }
+  .mv { margin-top: 44px; }
+  .pairs, .biz, .plant, .steps, .why, .road { margin-top: 36px; }
+  .money { margin-top: 56px; }
 }
